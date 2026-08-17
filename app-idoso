@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vida Ativa - Aplicativo para a Terceira Idade</title>
+    <style>
+        /* Variáveis de estilo com nomenclaturas em português */
+        :root {
+            --cor-fundo: #F4F6F9;
+            --cor-cartao: #FFFFFF;
+            --cor-texto: #111111;
+            --cor-primaria: #0056B3;
+            --cor-primaria-hover: #003D80;
+            --cor-destaque: #D9381E;
+            --tamanho-fonte: 20px;
+            --borda-raio: 12px;
+        }
+
+        /* Modo de Alto Contraste */
+        body.alto-contraste {
+            --cor-fundo: #000000;
+            --cor-cartao: #1A1A1A;
+            --cor-texto: #FFFF00;
+            --cor-primaria: #FFFF00;
+            --cor-primaria-hover: #FFCC00;
+            --cor-destaque: #FF3333;
+        }
+
+        /* Estilos Globais */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            font-size: var(--tamanho-fonte);
+            line-height: 1.6;
+            padding-bottom: 40px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Barra de Acessibilidade Topo */
+        .barra-acessibilidade {
+            background-color: #222222;
+            color: #FFFFFF;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .painel-botoes-acessibilidade {
+            display: flex;
+            gap: 10px;
+        }
+
+        .botao-acessibilidade {
+            background-color: #FFFFFF;
+            color: #000000;
+            border: 2px solid #000000;
+            padding: 8px 16px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .botao-acessibilidade:hover {
+            background-color: #DDDDDD;
+        }
+
+        /* Cabeçalho Principal */
+        .cabecalho-principal {
+            background-color: var(--cor-primaria);
+            color: #FFFFFF;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 5px solid var(--cor-destaque);
+        }
+
+        body.alto-contraste .cabecalho-principal {
+            color: #000000;
+            background-color: #FFFF00;
+        }
+
+        .cabecalho-principal h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+
+        .cabecalho-principal p {
+            font-size: 1.2rem;
+        }
+
+        /* Conteúdo Principal */
+        .conteiner-principal {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Cartões de Seção */
+        .cartao-secao {
+            background-color: var(--cor-cartao);
+            border-left: 8px solid var(--cor-primaria);
+            border-radius: var(--borda-raio);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        body.alto-contraste .cartao-secao {
+            border: 2px solid #FFFF00;
+        }
+
+        .titulo-secao {
+            font-size: 1.6rem;
+            color: var(--cor-primaria);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        body.alto-contraste .titulo-secao {
+            color: #FFFF00;
+        }
+
+        .lista-dicas {
+            padding-left: 25px;
+        }
+
+        .lista-dicas li {
+            margin-bottom: 12px;
+        }
+
+        /* Botão para Leitura em Voz Alta */
+        .botao-ouvir {
+            background-color: var(--cor-primaria);
+            color: #FFFFFF;
+            border: none;
+            padding: 10px 18px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        body.alto-contraste .botao-ouvir {
+            background-color: #FFFF00;
+            color: #000000;
+        }
+
+        .botao-ouvir:hover {
+            opacity: 0.9;
+        }
+
+        /* Rodapé */
+        .rodape-pagina {
+            text-align: center;
+            padding: 20px;
+            background-color: #E0E0E0;
+            color: #333333;
+            margin-top: 40px;
+            font-size: 1rem;
+        }
+
+        body.alto-contraste .rodape-pagina {
+            background-color: #111111;
+            color: #FFFF00;
+            border-top: 1px solid #FFFF00;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Ferramentas de Acessibilidade -->
+    <div class="barra-acessibilidade">
+        <span><strong>Acessibilidade:</strong></span>
+        <div class="painel-botoes-acessibilidade">
+            <button class="botao-acessibilidade" onclick="alterarTamanhoFonte(2)" title="Aumentar texto">A+</button>
+            <button class="botao-acessibilidade" onclick="alterarTamanhoFonte(-2)" title="Diminuir texto">A-</button>
+            <button class="botao-acessibilidade" onclick="alternarContraste()">Alto Contraste</button>
+        </div>
+    </div>
+
+    <!-- Cabeçalho do Aplicativo -->
+    <header class="cabecalho-principal">
+        <h1>App Vida Ativa</h1>
+        <p>Seu guia diário de saúde, direitos e praticidade</p>
+    </header>
+
+    <!-- Conteúdo do Aplicativo -->
+    <main class="conteiner-principal">
+
+        <!-- Seção 1: Boas-Vindas -->
+        <section class="cartao-secao" id="secao-boas-vindas">
+            <h2 class="titulo-secao">👋 Seja Bem-Vindo(a)!</h2>
+            <p>Este aplicativo foi desenvolvido para ajudar você a cuidar do seu bem-estar, conhecer seus direitos e organizar o seu dia a dia de forma simples e segura.</p>
+            <button class="botao-ouvir" onclick="lerTexto('secao-boas-vindas')">🔊 Ouvir esta seção</button>
+        </section>
+
+        <!-- Seção 2: Dicas de Saúde -->
+        <section class="cartao-secao" id="secao-saude">
+            <h2 class="titulo-secao">💪 Dicas de Saúde e Bem-Estar</h2>
+            <ul class="lista-dicas">
+                <li><strong>Hidratação:</strong> Beba pelo menos 6 copos de água ao longo do dia, mesmo sem sentir sede.</li>
+                <li><strong>Caminhada leve:</strong> Pratique 20 minutos de caminhada por dia para fortalecer os músculos e articulações.</li>
+                <li><strong>Alimentação colorida:</strong> Inclua frutas e verduras variadas no almoço e no jantar.</li>
+                <li><strong>Postura:</strong> Ao sentar para assistir TV ou ler, mantenha as costas bem apoiadas.</li>
+            </ul>
+            <button class="botao-ouvir" onclick="lerTexto('secao-saude')">🔊 Ouvir esta seção</button>
+        </section>
+
+        <!-- Seção 3: Direitos e Segurança Digital -->
+        <section class="cartao-secao" id="secao-direitos">
+            <h2 class="titulo-secao">🛡️ Direitos & Segurança Digital</h2>
+            <ul class="lista-dicas">
+                <li><strong>Atendimento Prioritário:</strong> O Estatuto da Pessoa Idosa garante prioridade em bancos, hospitais e órgãos públicos.</li>
+                <li><strong>Transporte Público:</strong> Pessoas acima de 65 anos têm direito à gratuidade nos transportes públicos urbanos.</li>
+                <li><strong>Segurança nos Celulares:</strong> Nunca diga suas senhas nem envie fotos de seus documentos por mensagem no WhatsApp.</li>
+                <li><strong>Cuidado com Ligações:</strong> Se alguém ligar dizendo ser do seu banco pedindo confirmações, desligue e peça ajuda a um familiar.</li>
+            </ul>
+            <button class="botao-ouvir" onclick="lerTexto('secao-direitos')">🔊 Ouvir esta seção</button>
+        </section>
+
+        <!-- Seção 4: Organizando a Rotina -->
+        <section class="cartao-secao" id="secao-rotina">
+            <h2 class="titulo-secao">📅 Organizando a sua Rotina</h2>
+            <ul class="lista-dicas">
+                <li><strong>Horário dos Remédios:</strong> Use um alarme no celular ou uma caixinha organizadora de remédios separada por dias.</li>
+                <li><strong>Iluminação da Casa:</strong> Mantenha os corredores e banheiros bem iluminados durante a noite para evitar quedas.</li>
+                <li><strong>Contato com a Família:</strong> Faça uma ligação diária para um amigo ou parente para conversar e manter o vínculo.</li>
+            </ul>
+            <button class="botao-ouvir" onclick="lerTexto('secao-rotina')">🔊 Ouvir esta seção</button>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="rodape-pagina">
+        <p>Desenvolvido para apoio e autonomia do público idoso.</p>
+    </footer>
+
+    <!-- Scripts de Interatividade e Acessibilidade -->
+    <script>
+        let tamanhoFonteAtual = 20;
+
+        function alterarTamanhoFonte(variacao) {
+            tamanhoFonteAtual += variacao;
+            if (tamanhoFonteAtual < 16) tamanhoFonteAtual = 16;
+            if (tamanhoFonteAtual > 32) tamanhoFonteAtual = 32;
+            document.documentElement.style.setProperty('--tamanho-fonte', tamanhoFonteAtual + 'px');
+        }
+
+        function alternarContraste() {
+            document.body.classList.toggle('alto-contraste');
+        }
+
+        function lerTexto(idElemento) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const elemento = document.getElementById(idElemento);
+                const texto = elemento.innerText.replace('🔊 Ouvir esta seção', '');
+                const mensagem = new SpeechSynthesisUtterance(texto);
+                mensagem.lang = 'pt-BR';
+                mensagem.rate = 0.9; // Velocidade um pouco mais pausada para melhor compreensão
+                window.speechSynthesis.speak(mensagem);
+            } else {
+                alert('Seu navegador não suporta leitura em voz alta.');
+            }
+        }
+    </script>
+</body>
+</html>
+```
+
+---
+
+
